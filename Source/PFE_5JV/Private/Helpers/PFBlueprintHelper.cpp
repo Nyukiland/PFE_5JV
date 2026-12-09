@@ -1,41 +1,16 @@
 #include "Helpers/PFBlueprintHelper.h"
 
+#if PLATFORM_WINDOWS
+#include "Windows/WindowsHWrapper.h"
 #include "Windows/AllowWindowsPlatformTypes.h"
-#include <Windows.h>
+#include <ShlObj.h>
+#include "Windows/HideWindowsPlatformTypes.h"
+#endif
 
 #include "JsonObjectConverter.h"
 #include "ShaderPipelineCache.h"
 #include "Misc/DateTime.h"
 #include "UnrealClient.h"
-
-void UPFBlueprintHelper::CheckCurrentLayout(EKeyboardOutputPin& outputPins)
-{
-	// Get the current keyboard layout
-	HKL keyboardLayout = GetKeyboardLayout(0); // Get layout for the active thread
-	TCHAR buffer[KL_NAMELENGTH];
-
-	if (GetKeyboardLayoutName(buffer))
-	{
-		FString layoutName(buffer);
-
-		if (layoutName == "00000409") // US QWERTY
-		{
-			outputPins = EKeyboardOutputPin::EnglishKeyboard;
-		}
-		else if (layoutName == "0000040C") // French AZERTY
-		{
-			outputPins = EKeyboardOutputPin::FrenchKeyboard;
-		}
-		else
-		{
-			outputPins = EKeyboardOutputPin::Unknown;
-		}
-	}
-	else
-	{
-		UE_LOG(LogTemp, Error, TEXT("Failed to retrieve keyboard layout name"));
-	}
-}
 
 float& UPFBlueprintHelper::SmoothValueByRef(float& curValue, const float valueToReach, const float smoothSpeed,
                                             const float deltaTime)
@@ -183,9 +158,32 @@ bool UPFBlueprintHelper::IsPSOPrecompilationDone()
 
 FString UPFBlueprintHelper::CapturePhotoModeScreenshot()
 {
-	const FString Timestamp = FDateTime::Now().ToString(TEXT("%H-%M-%S_%d-%m-%Y"));
-	const FString FileName = FString::Printf(TEXT("Photo_%s"), *Timestamp);
+	FString PicturesDir;
+
+#if PLATFORM_WINDOWS
+	PWSTR RawPath = nullptr;
+	if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Pictures, 0, nullptr, &RawPath)))
+	{
+		PicturesDir = RawPath;
+		FPaths::NormalizeDirectoryName(PicturesDir);
+	}
+	if (RawPath)
+	{
+		CoTaskMemFree(RawPath);
+	}
+#endif
+
+	if (PicturesDir.IsEmpty())
+	{
+		PicturesDir = FPaths::Combine(FPlatformProcess::UserHomeDir(), TEXT("Pictures"));
+	}
+
+	FString OutputDir = FPaths::Combine(PicturesDir, TEXT("Bird"));
+	IFileManager::Get().MakeDirectory(*OutputDir, true);
 	
-	FScreenshotRequest::RequestScreenshot(FileName, false, false);
+	const FString Timestamp = FDateTime::Now().ToString(TEXT("%H-%M-%S_%d-%m-%Y"));
+	const FString FilePath = FPaths::Combine(OutputDir, FString::Printf(TEXT("Photo_%s"), *Timestamp));
+	
+	FScreenshotRequest::RequestScreenshot(FilePath, false, false);
 	return FScreenshotRequest::GetFilename();
 }
