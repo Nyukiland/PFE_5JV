@@ -7086,18 +7086,6 @@
 			"Type": "RequiredResource"
 		},
 		{
-			"Path": "$(EngineDir)/Plugins/Runtime/Windows/WinDualShock/Binaries/Win64/UnrealEditor-WinDualShock.dll",
-			"Type": "DynamicLibrary"
-		},
-		{
-			"Path": "$(EngineDir)/Plugins/Runtime/Windows/WinDualShock/Binaries/Win64/UnrealEditor-WinDualShock.pdb",
-			"Type": "SymbolFile"
-		},
-		{
-			"Path": "$(EngineDir)/Plugins/Runtime/Windows/WinDualShock/Binaries/Win64/UnrealEditor.modules",
-			"Type": "RequiredResource"
-		},
-		{
 			"Path": "$(EngineDir)/Plugins/Runtime/Windows/XInputDevice/Binaries/Win64/UnrealEditor-XInputDevice.dll",
 			"Type": "DynamicLibrary"
 		},
@@ -7331,6 +7319,18 @@
 		},
 		{
 			"Path": "$(ProjectDir)/Plugins/FMODStudio/Binaries/Win64/UnrealEditor.modules",
+			"Type": "RequiredResource"
+		},
+		{
+			"Path": "$(ProjectDir)/Plugins/Unreal-Dualsense-master/Binaries/Win64/UnrealEditor-WindowsDualsense_ds5w.dll",
+			"Type": "DynamicLibrary"
+		},
+		{
+			"Path": "$(ProjectDir)/Plugins/Unreal-Dualsense-master/Binaries/Win64/UnrealEditor-WindowsDualsense_ds5w.pdb",
+			"Type": "SymbolFile"
+		},
+		{
+			"Path": "$(ProjectDir)/Plugins/Unreal-Dualsense-master/Binaries/Win64/UnrealEditor.modules",
 			"Type": "RequiredResource"
 		}
 	],
@@ -31764,10 +31764,6 @@
 			"Type": "UFS"
 		},
 		{
-			"Path": "$(EngineDir)/Plugins/Runtime/Windows/WinDualShock/WinDualShock.uplugin",
-			"Type": "UFS"
-		},
-		{
 			"Path": "$(EngineDir)/Plugins/Runtime/Windows/XInputDevice/XInputDevice.uplugin",
 			"Type": "UFS"
 		},
@@ -31817,6 +31813,10 @@
 		},
 		{
 			"Path": "$(ProjectDir)/Plugins/FMODStudio/FMODStudio.uplugin",
+			"Type": "UFS"
+		},
+		{
+			"Path": "$(ProjectDir)/Plugins/Unreal-Dualsense-master/WindowsDualsense_ds5w.uplugin",
 			"Type": "UFS"
 		}
 	],
@@ -32009,8 +32009,8 @@
 		"WaveTable",
 		"WebMMedia",
 		"WebMMoviePlayer",
-		"WinDualShock",
 		"WindowsDeviceProfileSelector",
+		"WindowsDualsense_ds5w",
 		"WindowsMoviePlayer",
 		"WmfMedia",
 		"WorldMetrics",
